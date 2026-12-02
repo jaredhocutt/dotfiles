@@ -143,6 +143,7 @@ packages:
         - rambox
         - raspberry-pi-imager
         - rode-central
+        - rustdesk
         - signal
         - soundsource
         - steam
