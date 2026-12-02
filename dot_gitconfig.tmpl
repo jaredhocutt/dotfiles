@@ -10,6 +10,7 @@
 	#lg = log --oneline --decorate
 	lg = log --pretty=format:'%Cred%h%Creset %C(blue)<%aN>%Creset %C(green)%G?%Creset  %C(yellow)%d%Creset %s'
 	upd = "!git checkout main && git pull --rebase && git checkout - && git rebase main"
+        sdiff = "!f() { git diff HEAD \"$@\" | delta --side-by-side --navigate; }; f"
 	aliases = config --get-regexp alias
 	# http://gggritso.com/human-git-aliases
 	branches = branch -a

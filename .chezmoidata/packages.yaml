@@ -18,6 +18,7 @@ packages:
         - ffmpeg
         - gh
         - git
+        - git-delta
         - git-filter-repo
         - git-lfs
         - gnu-sed
