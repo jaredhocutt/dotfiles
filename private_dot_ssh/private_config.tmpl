@@ -7,6 +7,7 @@ Host edge
 
 Host apps
     HostName {{ (bitwardenFields "item" "chezmoi").ssh_config_ip_apps.value }}
+    LocalForward 9090 127.0.0.1:9090
 
 Host services
     HostName {{ (bitwardenFields "item" "chezmoi").ssh_config_ip_services.value }}
@@ -33,9 +34,13 @@ Host home-assistant
     HostName {{ (bitwardenFields "item" "chezmoi").ssh_config_ip_home_assistant.value }}
     User homeassistant
 
+Host truenas-core
+    HostName {{ (bitwardenFields "item" "chezmoi").ssh_config_ip_truenas_core.value }}
+    User root
+
 Host truenas
     HostName {{ (bitwardenFields "item" "chezmoi").ssh_config_ip_truenas.value }}
-    User root
+    User truenas_admin
 
 Host octoprint
     HostName {{ (bitwardenFields "item" "chezmoi").ssh_config_ip_octoprint.value }}
