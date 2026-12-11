@@ -58,7 +58,6 @@ packages:
         - bartender
         - betterdisplay
         - claude-code
-        - comfy
         - firefox
         - font-noto-sans-mono
         - gcloud-cli
@@ -110,13 +109,11 @@ packages:
         - telnet
       casks:
         - airfoil
-        - apidog
         - apparency
         - audio-hijack
         - balenaetcher
         - blender
         - caldigit-docking-utility
-        - canva
         - chatgpt
         - claude
         - crystalfetch
@@ -150,16 +147,11 @@ packages:
         - sublime-text
         - tailscale-app
         - the-unarchiver
-        - upscayl
         - utm
       services: []
       mas:
         - name: Amphetamine
           id: 937984704
-        - name: AudioBookBinder
-          id: 413969927
-        - name: Audiobook Builder
-          id: 1437681957
         - name: Blackmagic Disk Speed Test
           id: 425264550
         - name: Magnet
