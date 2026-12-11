@@ -14,6 +14,15 @@ if [[ -e /opt/homebrew/bin/brew ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
+# Create or attach to a tmux session for interactive SSH logins. This runs
+# before oh-my-zsh loads so it is only loaded once, inside tmux; detaching
+# (prefix + d) drops back to this shell, which then finishes loading.
+# Skip tmux with `ssh -P notmux host`, which sets NO_TMUX=1 (see ~/.ssh/config).
+if [[ $- == *i* && -t 0 && -n "$SSH_CONNECTION" && -z "$TMUX" && -z "$NO_TMUX" ]] \
+	&& [[ "$TERM_PROGRAM" != vscode ]] && command -v tmux >/dev/null 2>&1; then
+	tmux new-session -A -s ssh_tmux
+fi
+
 plugins=(
   chezmoi
   common-aliases
@@ -70,9 +79,11 @@ unset file
 bindkey -M menuselect  '^[[D' .backward-char  '^[OD' .backward-char
 bindkey -M menuselect  '^[[C'  .forward-char  '^[OC'  .forward-char
 
-# Create or attach to a tmux session when SSHing into a machine
-if [[ -n "$PS1" ]] && [[ -z "$TMUX" ]] && [[ -n "$SSH_CONNECTION" ]]; then
-	tmux attach-session -t ssh_tmux || tmux new-session -s ssh_tmux
+# Reset terminal modes left on by a dropped SSH/tmux session before each prompt
+# (see _term_reset_modes in ~/.functions).
+if (( $+functions[_term_reset_modes] )); then
+	autoload -Uz add-zsh-hook
+	add-zsh-hook precmd _term_reset_modes
 fi
 
 export PATH=${HOME}/.local/bin:/snap/bin:${PATH}:${GOPATH}/bin
