@@ -32,7 +32,7 @@ Host dakboard-office
 
 Host home-assistant
     HostName {{ (bitwardenFields "item" "chezmoi").ssh_config_ip_home_assistant.value }}
-    User homeassistant
+    User hassio
 
 Host truenas-core
     HostName {{ (bitwardenFields "item" "chezmoi").ssh_config_ip_truenas_core.value }}
