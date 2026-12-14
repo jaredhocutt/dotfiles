@@ -23,10 +23,9 @@
 	ignore = "!gi() { curl -sL https://www.gitignore.io/api/$@ ;}; gi"
 [push]
 	default = simple
+	recurseSubmodules = on-demand
 [core]
 	excludesfile = $HOME/.gitignore_global
-#[gpg]
-#	program = gpg2
 [cola]
 	spellcheck = false
 [commit]
@@ -35,6 +34,10 @@
 	forceSignAnnotated = true
 [init]
 	defaultBranch = main
+[status]
+	submoduleSummary = true
+[diff]
+	submodule = log
 [user]
 	email = {{ .email | quote }}
 	name = Jared Hocutt
