@@ -71,6 +71,7 @@ packages:
         - obs
         - podman-desktop
         - scroll-reverser
+        - thaw
         - visual-studio-code
         - vlc
       services:
